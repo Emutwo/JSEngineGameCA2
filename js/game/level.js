@@ -12,7 +12,7 @@ class Level extends Game
         this.addGameObject(this.player);
         this.camera.target = this.player;
 
-        this.platform = new GameObject(-800, 550);
+        this.platform = new GameObject(100, 550);
         this.platform.addComponent(new Renderer("red", 200, 100));
         this.addGameObject(this.platform);
     }
