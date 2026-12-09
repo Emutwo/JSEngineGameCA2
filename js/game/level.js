@@ -3,6 +3,7 @@ import Renderer from '../engine/renderer.js';
 import GameObject from '../engine/gameobject.js';
 import Player from './player.js';
 import Platform from './platform.js';
+import Confiner from '../engine/confiner.js';
 
 class Level extends Game
 {
@@ -12,11 +13,19 @@ class Level extends Game
         this.player = new Player(100, 100);
         this.addGameObject(this.player);
         this.camera.target = this.player;
+        this.camera.confiner = new Confiner(0, 0, this.canvas.width, this.canvas.height);
 
         this.platforms = [];
-        this.addPlatform(0, 550, 600, 100);
-        this.addPlatform(750, 550, 600, 100);
-        this.addPlatform(1500, 550, 600, 100);
+        const gap = 150;
+        const segments = 3;
+        const platformHeight = 50;
+        const floorY = this.canvas.height - platformHeight;
+        const segmentWidth = (this.canvas.width - gap *(segments -1)) / segments;
+
+        for (let i = 0; i < segments; i++)
+        {
+            this.addPlatform(i * (segmentWidth + gap), floorY, segmentWidth, platformHeight);
+        }
     }
 
     addPlatform(x, y, width, height)

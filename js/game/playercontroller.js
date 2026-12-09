@@ -27,6 +27,11 @@ class PlayerController extends Component
             this.gameObject.x -= this.speed * deltaTime;
         }
 
+        //gets the edges of the canvas and stops player movement there
+        //0 being the left, canvas width - renderer width being the right
+        const canvas = this.gameObject.game.canvas;
+        this.gameObject.x = Math.max(0, Math.min(this.gameObject.x, canvas.width - renderer.width));
+
         const bottom = this.gameObject.y + renderer.height;
         if(bottom >=  this.groundY)
         {
