@@ -26,6 +26,7 @@ class Level extends Game
         {
             this.addPlatform(i * (segmentWidth + gap), floorY, segmentWidth, platformHeight);
         }
+        this.addPlatform(0, 500, segmentWidth, platformHeight);
     }
 
     addPlatform(x, y, width, height)

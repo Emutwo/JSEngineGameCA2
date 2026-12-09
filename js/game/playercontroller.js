@@ -9,8 +9,9 @@ class PlayerController extends Component
     {
         super();
         this.speed = 200;
-        this.groundY = 550
+        this.previousBottom = 0;
         this.isOnGround = false;
+        this.hasJumped = false;
     }
     update(deltaTime)
     {
@@ -32,22 +33,42 @@ class PlayerController extends Component
         const canvas = this.gameObject.game.canvas;
         this.gameObject.x = Math.max(0, Math.min(this.gameObject.x, canvas.width - renderer.width));
 
-        const bottom = this.gameObject.y + renderer.height;
-        if(bottom >=  this.groundY)
+        const playerLeft = this.gameObject.x;
+        const playerRight = this.gameObject.x + renderer.width;
+        const playerBottom = this.gameObject.y + renderer.height;
+
+        for(const platform of this.gameObject.game.platforms)
         {
-            this.gameObject.y = this.groundY - renderer.height;
-            physics.velocity.y = 0;
-            this.isOnGround = true;
-        }
-        else
-        {
-            this.isOnGround = false;
+            const platformRenderer = platform.getComponent(Renderer);
+            const platformLeft = platform.x;
+            const platformRight = platform.x + platformRenderer.width;
+            const platformTop = platform.y;
+
+            //is it overlapping? is it falling? is the players bottom below the top of a platform?
+            //was the player above the surface last frame? -> this one is important because without it, assuming the player
+            //underneath another platform, they may get teleported to the top of it
+            //isFalling also only tracks downward momentum so we can jump through the bottom of our platforms
+            const overlappingHorizontal = playerRight > platformLeft && playerLeft < platformRight;
+            const isFalling = physics.velocity.y >= 0;
+            const reachedTop = playerBottom >= platformTop;
+            const wasAbove = this.previousBottom <= platformTop + 1;
+
+            if(overlappingHorizontal && isFalling && reachedTop && wasAbove)
+            {
+                this.gameObject.y = platformTop - renderer.height;
+                physics.velocity.y = 0;
+                this.isOnGround = true;
+                this.hasJumped = false;
+            }
         }
 
-        if((input.isKeyDown('Space') || input.isKeyDown('KeyW')) && this.isOnGround)
+        if((input.isKeyDown('Space') || input.isKeyDown('KeyW')) && this.isOnGround && !this.hasJumped)
         {
-            physics.velocity.y = -this.speed;
+            physics.velocity.y = -this.speed * 1.5;
+            this.hasJumped = true;
         }
+
+        this.previousBottom = this.gameObject.y + renderer.height;
     }
 }
 
