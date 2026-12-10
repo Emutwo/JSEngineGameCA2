@@ -10,6 +10,7 @@ class PlayerController extends Component
         super();
         this.speed = 200;
         this.previousBottom = 0;
+        this.dropTimer = 0;
         this.isOnGround = false;
         this.hasJumped = false;
     }
@@ -33,6 +34,14 @@ class PlayerController extends Component
         const canvas = this.gameObject.game.canvas;
         this.gameObject.x = Math.max(0, Math.min(this.gameObject.x, canvas.width - renderer.width));
 
+        this.dropTimer -= deltaTime;
+
+        if(this.isOnGround && (input.isKeyDown('KeyS') || input.isKeyDown('ArrowDown')))
+        {
+            this.dropTimer = 0.2;
+        }
+
+        this.isOnGround = false;
         const playerLeft = this.gameObject.x;
         const playerRight = this.gameObject.x + renderer.width;
         const playerBottom = this.gameObject.y + renderer.height;
@@ -53,7 +62,8 @@ class PlayerController extends Component
             const reachedTop = playerBottom >= platformTop;
             const wasAbove = this.previousBottom <= platformTop + 1;
 
-            if(overlappingHorizontal && isFalling && reachedTop && wasAbove)
+
+            if(overlappingHorizontal && isFalling && reachedTop && wasAbove && this.dropTimer <= 0)
             {
                 this.gameObject.y = platformTop - renderer.height;
                 physics.velocity.y = 0;
@@ -67,6 +77,7 @@ class PlayerController extends Component
             physics.velocity.y = -this.speed * 1.5;
             this.hasJumped = true;
         }
+
 
         this.previousBottom = this.gameObject.y + renderer.height;
     }
