@@ -4,6 +4,8 @@ import GameObject from '../engine/gameobject.js';
 import Player from './player.js';
 import Platform from './platform.js';
 import Confiner from '../engine/confiner.js';
+import Physics from '../engine/physics.js';
+import PlayerController from "./playercontroller.js";
 
 class Level extends Game
 {
@@ -22,16 +24,32 @@ class Level extends Game
         const floorY = this.canvas.height - platformHeight;
         const floorSegmentWidth = (this.canvas.width - gap *(segments -1)) / segments;
         const platformWidth = this.canvas.width * 0.15;
-        const stepHeight = this.canvas.height * 0.2;
+        const playerController = this.player.getComponent(PlayerController);
+        const physics = this.player.getComponent(Physics);
+
+
+        //finding the peak of the jump height using the formula: peak = jumpSpeed^2 / (2 x gravity)
+        //the player object is given 1600 gravity so a jump speed of 700 produces a peak of about 153 pixels.
+        //Using Math.min here ensures that the platforms are never too high for the player to reach, even as the canvas is resized
+        const peak = (playerController.jumpSpeed ** 2) / (2 * physics.gravity.y);
+        const stepHeight = Math.min(this.canvas.height * 0.2, peak * 0.75);
+        console.log(peak, stepHeight);
+
 
         for (let i = 0; i < segments; i++)
         {
             this.addPlatform(i * (floorSegmentWidth + gap), floorY, floorSegmentWidth, platformHeight);
         }
         const layout = [
-            {centreX: 0.25, level: 1},
-            {centreX: 0.50, level: 2},
-            {centreX: 0.75, level: 1}
+            {centreX: 0.33, level: 1},
+            {centreX: 0.50, level: 2.1},
+            {centreX: 0.66, level: 1},
+            {centreX: 0.25, level: 3},
+            {centreX: 0.75, level: 3},
+            {centreX: 0.1, level: 4},
+            {centreX: 0.9, level: 4},
+            {centreX: 0.3, level: 5},
+            {centreX: 0.7, level: 5},
         ]
 
         for (const item of layout)

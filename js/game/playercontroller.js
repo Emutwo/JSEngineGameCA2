@@ -8,7 +8,8 @@ class PlayerController extends Component
     constructor()
     {
         super();
-        this.speed = 200;
+        this.speed = 300;
+        this.jumpSpeed = 700;
         this.previousBottom = 0;
         this.dropTimer = 0;
         this.isOnGround = false;
@@ -74,7 +75,7 @@ class PlayerController extends Component
 
         if((input.isKeyDown('Space') || input.isKeyDown('KeyW')) && this.isOnGround && !this.hasJumped)
         {
-            physics.velocity.y = -this.speed * 1.5;
+            physics.velocity.y = -this.jumpSpeed;
             this.hasJumped = true;
         }
 
