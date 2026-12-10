@@ -21,8 +21,10 @@ class Level extends Game
         this.camera.confiner = new Confiner(0, 0, this.canvas.width, this.canvas.height);
 
         const hud = new GameObject(0, 0);
+        this.overlayRenderer = new Renderer('rgba(0,0,0,0)', this.canvas.width, this.canvas.height);
         this.livesText = new UI('Lives: ' + '♥'.repeat(this.lives), 20, 20, '36px Arial');
         this.gameOverText = new UI('', 0, 0, 'bold 64px Arial', 'red', 'center', 'middle');
+        hud.addComponent(this.overlayRenderer)
         hud.addComponent(this.livesText);
         hud.addComponent(this.gameOverText);
         this.addGameObject(hud);
@@ -93,6 +95,9 @@ class Level extends Game
             this.gameOverText.x = this.canvas.width / 2;
             this.gameOverText.y = this.canvas.height / 2;
             this.gameOverText.setText('GAME OVER');
+            this.overlayRenderer.color = 'rgba(0, 0, 0, 0.5)';
+            this.overlayRenderer.width = this.canvas.width;
+            this.overlayRenderer.height = this.canvas.height;
         }
         else
         {
