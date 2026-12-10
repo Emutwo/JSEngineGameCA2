@@ -4,9 +4,10 @@ import PlayerController from "./playercontroller.js";
 
 class Platform extends GameObject
 {
-    constructor(x, y, width, height, color = "green")
+    constructor(x, y, width, height, oneWay = false, color = "green")
     {
         super(x, y);
+        this.oneWay = oneWay
         this.addComponent(new Renderer(color, width, height));
     }
 }

@@ -64,7 +64,7 @@ class PlayerController extends Component
             const wasAbove = this.previousBottom <= platformTop + 1;
 
 
-            if(overlappingHorizontal && isFalling && reachedTop && wasAbove && this.dropTimer <= 0)
+            if(overlappingHorizontal && isFalling && reachedTop && wasAbove && (this.dropTimer <= 0 || !platform.oneWay))
             {
                 this.gameObject.y = platformTop - renderer.height;
                 physics.velocity.y = 0;

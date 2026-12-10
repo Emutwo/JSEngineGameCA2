@@ -55,13 +55,13 @@ class Level extends Game
         for (const item of layout)
         {
             this.addPlatform((item.centreX * this.canvas.width) - (platformWidth / 2), floorY - item.level * stepHeight,
-                platformWidth, platformHeight);
+                platformWidth, platformHeight, true);
         }
     }
 
-    addPlatform(x, y, width, height)
+    addPlatform(x, y, width, height, oneWay)
     {
-        const platform = new Platform(x, y, width, height);
+        const platform = new Platform(x, y, width, height, oneWay);
         this.addGameObject(platform);
         this.platforms.push(platform);
     }
