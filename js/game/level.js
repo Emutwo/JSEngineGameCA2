@@ -18,15 +18,27 @@ class Level extends Game
         this.platforms = [];
         const gap = 150;
         const segments = 3;
-        const platformHeight = 50;
+        const platformHeight = this.canvas.height * 0.05;
         const floorY = this.canvas.height - platformHeight;
-        const segmentWidth = (this.canvas.width - gap *(segments -1)) / segments;
+        const floorSegmentWidth = (this.canvas.width - gap *(segments -1)) / segments;
+        const platformWidth = this.canvas.width * 0.15;
+        const stepHeight = this.canvas.height * 0.2;
 
         for (let i = 0; i < segments; i++)
         {
-            this.addPlatform(i * (segmentWidth + gap), floorY, segmentWidth, platformHeight);
+            this.addPlatform(i * (floorSegmentWidth + gap), floorY, floorSegmentWidth, platformHeight);
         }
-        this.addPlatform(150, 750, segmentWidth/2, platformHeight);
+        const layout = [
+            {centreX: 0.25, level: 1},
+            {centreX: 0.50, level: 2},
+            {centreX: 0.75, level: 1}
+        ]
+
+        for (const item of layout)
+        {
+            this.addPlatform((item.centreX * this.canvas.width) - (platformWidth / 2), floorY - item.level * stepHeight,
+                platformWidth, platformHeight);
+        }
     }
 
     addPlatform(x, y, width, height)
