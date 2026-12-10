@@ -12,7 +12,9 @@ class Level extends Game
     constructor (canvas)
     {
         super(canvas);
-        this.player = new Player(100, 100);
+        this.player = new Player(this.canvas.width / 2, this.canvas.height / 2);
+        this.lives = 3;
+        this.gameOver = false;
         this.addGameObject(this.player);
         this.camera.target = this.player;
         this.camera.confiner = new Confiner(0, 0, this.canvas.width, this.canvas.height);
@@ -56,6 +58,37 @@ class Level extends Game
         {
             this.addPlatform((item.centreX * this.canvas.width) - (platformWidth / 2), floorY - item.level * stepHeight,
                 platformWidth, platformHeight, true);
+        }
+    }
+
+    update()
+    {
+        if(this.gameOver) {
+            console.log("Game over!");
+            return;
+        }
+
+        super.update();
+        if (this.player.y > this.canvas.height)
+        {
+            this.loseLife();
+        }
+    }
+
+    loseLife()
+    {
+        this.lives--;
+        console.log("Lives: " + this.lives);
+        if(this.lives <= 0)
+        {
+            this.gameOver = true;
+        }
+        else
+        {
+            const renderer = this.player.getComponent(Renderer);
+            const x = this.canvas.width / 2 - renderer.width / 2;
+            const y = this.canvas.height / 2 - renderer.height / 2;
+            this.player.respawn(x, y);
         }
     }
 
