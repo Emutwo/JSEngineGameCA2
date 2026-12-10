@@ -6,6 +6,7 @@ import Platform from './platform.js';
 import Confiner from '../engine/confiner.js';
 import Physics from '../engine/physics.js';
 import PlayerController from "./playercontroller.js";
+import UI from '../engine/ui.js';
 
 class Level extends Game
 {
@@ -18,6 +19,13 @@ class Level extends Game
         this.addGameObject(this.player);
         this.camera.target = this.player;
         this.camera.confiner = new Confiner(0, 0, this.canvas.width, this.canvas.height);
+
+        const hud = new GameObject(0, 0);
+        this.livesText = new UI('Lives: ' + '♥'.repeat(this.lives), 20, 20, '36px Arial');
+        this.gameOverText = new UI('', 0, 0, 'bold 64px Arial', 'red', 'center', 'middle');
+        hud.addComponent(this.livesText);
+        hud.addComponent(this.gameOverText);
+        this.addGameObject(hud);
 
         this.platforms = [];
         const gap = 150;
@@ -78,10 +86,13 @@ class Level extends Game
     loseLife()
     {
         this.lives--;
-        console.log("Lives: " + this.lives);
+        this.livesText.setText('Lives: ' + '♥'.repeat(this.lives));
         if(this.lives <= 0)
         {
             this.gameOver = true;
+            this.gameOverText.x = this.canvas.width / 2;
+            this.gameOverText.y = this.canvas.height / 2;
+            this.gameOverText.setText('GAME OVER');
         }
         else
         {
