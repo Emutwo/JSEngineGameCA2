@@ -91,7 +91,30 @@ class Level extends Game
 
         for (const obj of this.gameObjects)
         {
-            if (obj instanceof Pickup && obj.y > this.canvas.height)
+            if(!(obj instanceof Pickup)) continue;
+            const size = obj.type.size;
+
+            if(obj.type.lands && !obj.landed)
+            {
+                for(const platform of this.platforms)
+                {
+                    const platformRenderer = platform.getComponent(Renderer);
+                    const overlapsX = obj.x + size > platform.x && obj.x < platform.x + platformRenderer.width;
+                    const reachedTop = obj.y + size >= platform.y;
+                    const wasAbove = obj.previousBottom <= platform.y + 1;
+
+                    if(overlapsX && reachedTop && wasAbove)
+                    {
+                        obj.y = platform.y - size;
+                        obj.getComponent(Physics).velocity.y = 0;
+                        obj.landed = true;
+                        break;
+                    }
+                }
+                obj.previousBottom = obj.y + size;
+            }
+
+            if(obj.y > this.canvas.height)
             {
                 this.removeGameObject(obj);
                 console.log("pickup deleted");
