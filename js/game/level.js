@@ -7,6 +7,7 @@ import Confiner from '../engine/confiner.js';
 import Physics from '../engine/physics.js';
 import PlayerController from "./playercontroller.js";
 import UI from '../engine/ui.js';
+import Pickup, {TYPES} from './pickup.js';
 
 class Level extends Game
 {
@@ -38,6 +39,7 @@ class Level extends Game
         const platformWidth = this.canvas.width * 0.15;
         const playerController = this.player.getComponent(PlayerController);
         const physics = this.player.getComponent(Physics);
+        this.spawnTimer = 0;
 
 
         //finding the peak of the jump height using the formula: peak = jumpSpeed^2 / (2 x gravity)
@@ -79,6 +81,13 @@ class Level extends Game
         }
 
         super.update();
+
+        this.spawnTimer -= this.deltaTime;
+        if(this.spawnTimer <= 0)
+        {
+            this.spawnItem()
+            this.spawnTimer =  0.8;
+        }
         if (this.player.y > this.canvas.height)
         {
             this.loseLife();
@@ -106,6 +115,24 @@ class Level extends Game
             const y = this.canvas.height / 2 - renderer.height / 2;
             this.player.respawn(x, y);
         }
+    }
+
+    spawnItem()
+    {
+        let roll = Math.random() * TYPES.reduce((sum, t) => sum + t.weight, 0)
+        let type = TYPES[0];
+        for (const t of TYPES)
+        {
+            roll -= t.weight;
+            if(roll < 0)
+            {
+                type = t;
+                break;
+            }
+        }
+        const x = Math.random() * (this.canvas.width - type.size);
+        let p = new Pickup(x, -type.size, type);
+        this.addGameObject(p);
     }
 
     addPlatform(x, y, width, height, oneWay)

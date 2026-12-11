@@ -16,7 +16,7 @@ class Pickup extends GameObject
         super(x, y);
         this.type = type;
         this.addComponent(new Renderer(type.color, type.size, type.size));
-        this.addComponent(new Physics({x:0, y: this.speed}, {x:0,y:0}, {x:0,y:0}));
+        this.addComponent(new Physics({x:0, y: type.speed}, {x:0,y:0}, {x:0,y:0}));
     }
 }
 export default Pickup;
