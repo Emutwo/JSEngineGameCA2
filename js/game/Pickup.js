@@ -1,0 +1,22 @@
+import GameObject from "../engine/gameobject.js";
+import Renderer from "../engine/renderer.js";
+import Physics from "../engine/physics.js";
+
+export const TYPES = [
+    {name: "coin", points: 10, weight: 50, color: "gold", size: 30, speed: 220},
+    {name: "gem", points: 25, weight: 25, color: "cyan", size: 28, speed: 280},
+    {name: "crown", points: 50, weight: 10, color: "orange", size: 34, speed: 360},
+    {name: "bomb", points: 0, weight: 25, color: "red", size: 36, speed: 260, deadly: true}
+
+]
+class Pickup extends GameObject
+{
+    constructor(x, y, type)
+    {
+        super(x, y);
+        this.type = type;
+        this.addComponent(new Renderer(type.color, type.size, type.size));
+        this.addComponent(new Physics({x:0, y: this.speed}, {x:0,y:0}, {x:0,y:0}));
+    }
+}
+export default Pickup;
