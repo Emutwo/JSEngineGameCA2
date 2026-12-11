@@ -88,6 +88,16 @@ class Level extends Game
             this.spawnItem()
             this.spawnTimer =  0.8;
         }
+
+        for (const obj of this.gameObjects)
+        {
+            if (obj instanceof Pickup && obj.y > this.canvas.height)
+            {
+                this.removeGameObject(obj);
+                console.log("pickup deleted");
+            }
+        }
+
         if (this.player.y > this.canvas.height)
         {
             this.loseLife();
