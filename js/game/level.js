@@ -146,6 +146,17 @@ class Level extends Game
                 continue;
             }
 
+            //despawn pickups after a duration
+            if(obj.landed && obj.lifetimeRemaining !== undefined)
+            {
+                obj.lifetimeRemaining -= this.deltaTime;
+                if(obj.lifetimeRemaining <= 0)
+                {
+                    this.removeGameObject(obj);
+                    continue;
+                }
+            }
+
 
             //delete an object if it leaves the screen
             if(obj.y > this.canvas.height)
