@@ -20,11 +20,14 @@ class Level extends Game
         this.addGameObject(this.player);
         this.camera.target = this.player;
         this.camera.confiner = new Confiner(0, 0, this.canvas.width, this.canvas.height);
+        this.score = 0;
 
         const hud = new GameObject(0, 0);
         this.overlayRenderer = new Renderer('rgba(0,0,0,0)', this.canvas.width, this.canvas.height);
         this.livesText = new UI('Lives: ' + '♥'.repeat(this.lives), 20, 20, '36px Arial');
         this.gameOverText = new UI('', 0, 0, 'bold 64px Arial', 'red', 'center', 'middle');
+        this.scoreText = new UI('Score: ', 20, 70, '36px Arial');
+        hud.addComponent(this.scoreText);
         hud.addComponent(this.overlayRenderer)
         hud.addComponent(this.livesText);
         hud.addComponent(this.gameOverText);
@@ -89,11 +92,13 @@ class Level extends Game
             this.spawnTimer =  0.8;
         }
 
+        const playerRenderer = this.player.getComponent(Renderer);
         for (const obj of this.gameObjects)
         {
             if(!(obj instanceof Pickup)) continue;
             const size = obj.type.size;
 
+            //pickup and platform collision
             if(obj.type.lands && !obj.landed)
             {
                 for(const platform of this.platforms)
@@ -114,6 +119,27 @@ class Level extends Game
                 obj.previousBottom = obj.y + size;
             }
 
+            //pickup collection
+            const touching = this.overlaps(obj.x, obj.y, size, size,
+                this.player.x, this.player.y, playerRenderer.width, playerRenderer.height);
+
+            if(touching)
+            {
+                if(obj.type.deadly)
+                {
+                    this.loseLife();
+                }
+                else
+                {
+                    this.score += obj.type.points;
+                    this.scoreText.setText('Score: ' + this.score);
+                }
+                this.removeGameObject(obj);
+                continue;
+            }
+
+
+            //delete an object if it leaves the screen
             if(obj.y > this.canvas.height)
             {
                 this.removeGameObject(obj);
@@ -173,6 +199,18 @@ class Level extends Game
         const platform = new Platform(x, y, width, height, oneWay);
         this.addGameObject(platform);
         this.platforms.push(platform);
+    }
+
+    overlaps(firstX, firstY, firstWidth, firstHeight, secondX, secondY, secondWidth, secondHeight)
+    {
+        const firstRight = firstX + firstWidth;
+        const firstBottom = firstY + firstHeight;
+        const secondRight = secondX + secondWidth;
+        const secondBottom = secondY + secondHeight;
+        return firstX < secondRight &&
+            firstRight > secondX &&
+            firstY < secondBottom &&
+            firstBottom > secondY;
     }
 }
 export default Level
