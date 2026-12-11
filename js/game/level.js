@@ -8,6 +8,7 @@ import Physics from '../engine/physics.js';
 import PlayerController from "./playercontroller.js";
 import UI from '../engine/ui.js';
 import Pickup, {TYPES} from './pickup.js';
+import renderer from "../engine/renderer.js";
 
 class Level extends Game
 {
@@ -154,6 +155,12 @@ class Level extends Game
                 {
                     this.removeGameObject(obj);
                     continue;
+                }
+                else if(obj.lifetimeRemaining < 2.5)
+                {
+                    const pickupRenderer = obj.getComponent(Renderer);
+                    const visible = Math.floor(obj.lifetimeRemaining * 6) % 2 === 0;
+                    pickupRenderer.color = visible ? obj.type.color : 'rgba(0,0,0,0)';
                 }
             }
 
