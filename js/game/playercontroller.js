@@ -8,7 +8,9 @@ class PlayerController extends Component
     constructor()
     {
         super();
-        this.speed = 300;
+        this.baseSpeed = 300;
+        this.speed = this.baseSpeed;
+        this.boostTimer = 0;
         this.jumpSpeed = 700;
         this.previousBottom = 0;
         this.dropTimer = 0;
@@ -20,6 +22,16 @@ class PlayerController extends Component
         const input = this.gameObject.getComponent(Input)
         const renderer = this.gameObject.getComponent(Renderer);
         const physics = this.gameObject.getComponent(Physics);
+
+        if(this.boostTimer > 0)
+        {
+            this.boostTimer -=deltaTime;
+            if(this.boostTimer <= 0)
+            {
+                this.speed = this.baseSpeed;
+                renderer.color = 'blue';
+            }
+        }
         //movement
         if(input.isKeyDown('ArrowRight') || input.isKeyDown('KeyD'))
         {

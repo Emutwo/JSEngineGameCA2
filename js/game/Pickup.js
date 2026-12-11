@@ -6,7 +6,8 @@ export const TYPES = [
     {name: "coin", points: 10, weight: 50, color: "gold", size: 30, speed: 220},
     {name: "gem", points: 25, weight: 25, color: "cyan", size: 28, speed: 280, lands: true},
     {name: "crown", points: 50, weight: 10, color: "orange", size: 34, speed: 360, lands: true},
-    {name: "bomb", points: 0, weight: 15, color: "red", size: 36, speed: 260, lands: true, deadly: true}
+    {name: "bomb", points: 0, weight: 15, color: "red", size: 36, speed: 260, lands: true, deadly: true},
+    {name: "speedUp", points: 0, weight: 5, color: "magenta", size: 32, speed: 300, lands: true, speedBoost: 1.5, duration: 10}
 ]
 class Pickup extends GameObject
 {

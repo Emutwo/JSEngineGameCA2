@@ -120,6 +120,7 @@ class Level extends Game
             }
 
             //pickup collection
+            const playerController = this.player.getComponent(PlayerController);
             const touching = this.overlaps(obj.x, obj.y, size, size,
                 this.player.x, this.player.y, playerRenderer.width, playerRenderer.height);
 
@@ -133,6 +134,13 @@ class Level extends Game
                 {
                     this.score += obj.type.points;
                     this.scoreText.setText('Score: ' + this.score);
+
+                    if(obj.type.speedBoost)
+                    {
+                        playerController.speed = playerController.baseSpeed * obj.type.speedBoost;
+                        playerController.boostTimer = obj.type.duration;
+                        playerRenderer.color = 'magenta';
+                    }
                 }
                 this.removeGameObject(obj);
                 continue;
