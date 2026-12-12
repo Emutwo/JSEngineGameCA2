@@ -3,7 +3,11 @@ const Images = {
   player: new Image(), // The Image instance for the player.
   enemy: new Image(),
   collectible: new Image(),// The Image instance for the enemy.
-  goldCoin: [new Image(), new Image(), new Image(), new Image(), new Image()]
+  goldCoin: [new Image(), new Image(), new Image(), new Image(), new Image()],
+  redCoin: [new Image(), new Image(), new Image(), new Image(), new Image()],
+  blueGem: [new Image(), new Image(), new Image(), new Image()],
+  redGem: [new Image(), new Image(), new Image(), new Image()],
+  bomb: new Image()
 };
 
 // Create an AudioFiles object to hold the file paths of the audio resources.
@@ -21,6 +25,25 @@ Images.goldCoin[1].src = './resources/images/collectible/gold_coin2.png';
 Images.goldCoin[2].src = './resources/images/collectible/gold_coin3.png';
 Images.goldCoin[3].src = './resources/images/collectible/gold_coin4.png';
 Images.goldCoin[4].src = './resources/images/collectible/gold_coin5.png';
+
+Images.redCoin[0].src = './resources/images/collectible/red_coin1.png';
+Images.redCoin[1].src = './resources/images/collectible/red_coin2.png';
+Images.redCoin[2].src = './resources/images/collectible/red_coin3.png';
+Images.redCoin[3].src = './resources/images/collectible/red_coin4.png';
+Images.redCoin[4].src = './resources/images/collectible/red_coin5.png';
+
+Images.blueGem[0].src = './resources/images/collectible/blue_gem1.png';
+Images.blueGem[1].src = './resources/images/collectible/blue_gem2.png';
+Images.blueGem[2].src = './resources/images/collectible/blue_gem3.png';
+Images.blueGem[3].src = './resources/images/collectible/blue_gem4.png';
+
+Images.redGem[0].src = './resources/images/collectible/red_gem1.png';
+Images.redGem[1].src = './resources/images/collectible/red_gem2.png';
+Images.redGem[2].src = './resources/images/collectible/red_gem3.png';
+Images.redGem[3].src = './resources/images/collectible/red_gem4.png';
+
+Images.bomb.src = './resources/images/collectible/bomb.png';
+
 
 // Set the source of the enemy image.
 Images.enemy.src = './resources/images/enemy/enemy.png'; // Update the image path
