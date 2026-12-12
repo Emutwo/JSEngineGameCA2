@@ -8,6 +8,7 @@ import Physics from '../engine/physics.js';
 import PlayerController from "./playercontroller.js";
 import UI from '../engine/ui.js';
 import Pickup, {TYPES} from './pickup.js';
+import Input from '../engine/input.js';
 
 class Level extends Game {
     constructor(canvas) {
@@ -20,6 +21,8 @@ class Level extends Game {
         this.camera.confiner = new Confiner(0, 0, this.canvas.width, this.canvas.height);
         this.score = 0;
         this.levelTime = 90;
+        this.retryButton = null;
+        this.buttonBounds = null;
 
         const hud = new GameObject(0, 0);
         this.overlayRenderer = new Renderer('rgba(0,0,0,0)', this.canvas.width, this.canvas.height);
@@ -76,10 +79,14 @@ class Level extends Game {
             this.addPlatform((item.centreX * this.canvas.width) - (platformWidth / 2), floorY - item.level * stepHeight,
                 platformWidth, platformHeight, true);
         }
+
+        this.canvas.addEventListener('click', (event) => this.handleClick(event))
     }
 
     update() {
-        if (this.gameOver) {
+        if (this.gameOver)
+        {
+            if (this.player.getComponent(Input).isKeyDown('Enter')) this.restart();
             return;
         }
 
@@ -178,10 +185,7 @@ class Level extends Game {
         if (this.lives <= 0) {
             this.endGame('GAME OVER');
         } else {
-            const renderer = this.player.getComponent(Renderer);
-            const x = this.canvas.width / 2 - renderer.width / 2;
-            const y = this.canvas.height / 2 - renderer.height / 2;
-            this.player.respawn(x, y);
+            this.respawnPlayer();
         }
     }
 
@@ -202,6 +206,72 @@ class Level extends Game {
         this.finalScoreText.y = (this.canvas.height / 2) + 70 ;
         this.finalScoreText.setText('Final Score: ' + this.score);
 
+        const buttonWidth = 220;
+        const buttonHeight = 60;
+        const buttonX = this.canvas.width / 2 - buttonWidth / 2;
+        const buttonY = this.canvas.height / 2 - buttonHeight / 2 + 130;
+        this.buttonBounds = {x: buttonX, y: buttonY, width: buttonWidth, height: buttonHeight};
+
+        this.retryButton = new GameObject(buttonX, buttonY);
+        this.retryButton.addComponent(new Renderer('seagreen', buttonWidth, buttonHeight));
+        this.retryButton.addComponent(new UI('Try Again?', buttonX + buttonWidth / 2, buttonY + buttonHeight / 2,
+            'bold 32px Arial', 'white', 'center', 'middle'));
+        this.addGameObject(this.retryButton);
+
+    }
+
+    handleClick(event)
+    {
+        if(!this.gameOver || !this.retryButton) return;
+
+        const canvasBounds = this.canvas.getBoundingClientRect();
+        const clickX = event.clientX - canvasBounds.left - this.canvas.clientLeft;
+        const clickY = event.clientY - canvasBounds.top - this.canvas.clientTop;
+        const button = this.buttonBounds;
+        const clickedButton = clickX >= button.x && clickX <= button.x + button.width
+                              && clickY >= button.y && clickY <= button.y + button.height;
+
+        if(clickedButton) this.restart();
+    }
+
+    respawnPlayer()
+    {
+        const renderer = this.player.getComponent(Renderer);
+        const x= this.canvas.width / 2 - renderer.width / 2;
+        const y = this.canvas.height / 2 - renderer.height / 2;
+        this.player.respawn(x, y);
+    }
+
+    restart()
+    {
+        //reset the game to its default state
+        this.lives = 3;
+        this.score = 0;
+        this.levelTime = 90;
+        this.spawnTimer = 0;
+        this.gameOver = false;
+
+        this.livesText.setText('Lives: ' + '♥'.repeat(this.lives));
+        this.scoreText.setText('Score: 0');
+        this.gameOverText.setText('');
+        this.finalScoreText.setText('');
+        this.overlayRenderer.color = 'rgba(0,0,0,0)';
+
+        this.removeGameObject(this.retryButton);
+        this.retryButton = null;
+        for(const obj of this.gameObjects)
+        {
+            if(obj instanceof Pickup)
+            {
+                this.removeGameObject(obj);
+            }
+        }
+
+        const playerController = this.player.getComponent(PlayerController);
+        playerController.speed = playerController.baseSpeed;
+        playerController.boostTimer = 0;
+        this.player.getComponent(Renderer).color = 'blue';
+        this.respawnPlayer();
     }
 
     spawnItem()
