@@ -8,12 +8,9 @@ import Physics from '../engine/physics.js';
 import PlayerController from "./playercontroller.js";
 import UI from '../engine/ui.js';
 import Pickup, {TYPES} from './pickup.js';
-import renderer from "../engine/renderer.js";
 
-class Level extends Game
-{
-    constructor (canvas)
-    {
+class Level extends Game {
+    constructor(canvas) {
         super(canvas);
         this.player = new Player(this.canvas.width / 2, this.canvas.height / 2);
         this.lives = 3;
@@ -22,15 +19,21 @@ class Level extends Game
         this.camera.target = this.player;
         this.camera.confiner = new Confiner(0, 0, this.canvas.width, this.canvas.height);
         this.score = 0;
+        this.levelTime = 90;
 
         const hud = new GameObject(0, 0);
         this.overlayRenderer = new Renderer('rgba(0,0,0,0)', this.canvas.width, this.canvas.height);
         this.livesText = new UI('Lives: ' + '♥'.repeat(this.lives), 20, 20, '36px Arial');
         this.gameOverText = new UI('', 0, 0, 'bold 64px Arial', 'red', 'center', 'middle');
         this.scoreText = new UI('Score: ', 20, 70, '36px Arial');
-        hud.addComponent(this.scoreText);
+        this.timerText = new UI('Time: 3:00', this.canvas.width - 20, 20, '36px Arial', 'white', 'right');
+        this.finalScoreText = new UI('', 0, 0, '40px Arial', 'white', 'center', 'middle');
+        this.hud = hud;
         hud.addComponent(this.overlayRenderer)
+        hud.addComponent(this.timerText);
+        hud.addComponent(this.scoreText);
         hud.addComponent(this.livesText);
+        hud.addComponent(this.finalScoreText);
         hud.addComponent(this.gameOverText);
         this.addGameObject(hud);
 
@@ -39,7 +42,7 @@ class Level extends Game
         const segments = 3;
         const platformHeight = this.canvas.height * 0.05;
         const floorY = this.canvas.height - platformHeight;
-        const floorSegmentWidth = (this.canvas.width - gap *(segments -1)) / segments;
+        const floorSegmentWidth = (this.canvas.width - gap * (segments - 1)) / segments;
         const platformWidth = this.canvas.width * 0.15;
         const playerController = this.player.getComponent(PlayerController);
         const physics = this.player.getComponent(Physics);
@@ -54,8 +57,7 @@ class Level extends Game
         console.log(peak, stepHeight);
 
 
-        for (let i = 0; i < segments; i++)
-        {
+        for (let i = 0; i < segments; i++) {
             this.addPlatform(i * (floorSegmentWidth + gap), floorY, floorSegmentWidth, platformHeight);
         }
         const layout = [
@@ -70,47 +72,50 @@ class Level extends Game
             {centreX: 0.7, level: 5},
         ]
 
-        for (const item of layout)
-        {
+        for (const item of layout) {
             this.addPlatform((item.centreX * this.canvas.width) - (platformWidth / 2), floorY - item.level * stepHeight,
                 platformWidth, platformHeight, true);
         }
     }
 
-    update()
-    {
-        if(this.gameOver) {
-            console.log("Game over!");
+    update() {
+        if (this.gameOver) {
             return;
         }
 
         super.update();
+        this.levelTime -= this.deltaTime;
+        const totalTime = Math.max(0, Math.ceil(this.levelTime));
+        const minutes = Math.floor(totalTime / 60);
+        const seconds = totalTime % 60;
+        this.timerText.setText('Time: ' + minutes + ':' + String(seconds).padStart(2, '0'));
+
+        if(this.levelTime <= 0)
+        {
+            this.endGame("TIME'S UP!");
+        }
 
         this.spawnTimer -= this.deltaTime;
-        if(this.spawnTimer <= 0)
-        {
+        if (this.spawnTimer <= 0) {
             this.spawnItem()
-            this.spawnTimer =  0.8;
+            this.spawnTimer = 0.8;
         }
 
         const playerRenderer = this.player.getComponent(Renderer);
-        for (const obj of this.gameObjects)
-        {
-            if(!(obj instanceof Pickup)) continue;
+        for (const obj of this.gameObjects) {
+            if (!(obj instanceof Pickup)) continue;
             const size = obj.type.size;
+            if(this.gameOver) break;
 
             //pickup and platform collision
-            if(obj.type.lands && !obj.landed)
-            {
-                for(const platform of this.platforms)
-                {
+            if (obj.type.lands && !obj.landed) {
+                for (const platform of this.platforms) {
                     const platformRenderer = platform.getComponent(Renderer);
                     const overlapsX = obj.x + size > platform.x && obj.x < platform.x + platformRenderer.width;
                     const reachedTop = obj.y + size >= platform.y;
                     const wasAbove = obj.previousBottom <= platform.y + 1;
 
-                    if(overlapsX && reachedTop && wasAbove)
-                    {
+                    if (overlapsX && reachedTop && wasAbove) {
                         obj.y = platform.y - size;
                         obj.getComponent(Physics).velocity.y = 0;
                         obj.landed = true;
@@ -125,19 +130,14 @@ class Level extends Game
             const touching = this.overlaps(obj.x, obj.y, size, size,
                 this.player.x, this.player.y, playerRenderer.width, playerRenderer.height);
 
-            if(touching)
-            {
-                if(obj.type.deadly)
-                {
+            if (touching) {
+                if (obj.type.deadly) {
                     this.loseLife();
-                }
-                else
-                {
+                } else {
                     this.score += obj.type.points;
                     this.scoreText.setText('Score: ' + this.score);
 
-                    if(obj.type.speedBoost)
-                    {
+                    if (obj.type.speedBoost) {
                         playerController.speed = playerController.baseSpeed * obj.type.speedBoost;
                         playerController.boostTimer = obj.type.duration;
                         playerRenderer.color = 'magenta';
@@ -148,16 +148,12 @@ class Level extends Game
             }
 
             //despawn pickups after a duration
-            if(obj.landed && obj.lifetimeRemaining !== undefined)
-            {
+            if (obj.landed && obj.lifetimeRemaining !== undefined) {
                 obj.lifetimeRemaining -= this.deltaTime;
-                if(obj.lifetimeRemaining <= 0)
-                {
+                if (obj.lifetimeRemaining <= 0) {
                     this.removeGameObject(obj);
                     continue;
-                }
-                else if(obj.lifetimeRemaining < 2.5)
-                {
+                } else if (obj.lifetimeRemaining < 2.5) {
                     const pickupRenderer = obj.getComponent(Renderer);
                     const visible = Math.floor(obj.lifetimeRemaining * 6) % 2 === 0;
                     pickupRenderer.color = visible ? obj.type.color : 'rgba(0,0,0,0)';
@@ -166,40 +162,46 @@ class Level extends Game
 
 
             //delete an object if it leaves the screen
-            if(obj.y > this.canvas.height)
-            {
+            if (obj.y > this.canvas.height) {
                 this.removeGameObject(obj);
-                console.log("pickup deleted");
             }
         }
 
-        if (this.player.y > this.canvas.height)
-        {
+        if (this.player.y > this.canvas.height) {
             this.loseLife();
         }
     }
 
-    loseLife()
-    {
+    loseLife() {
         this.lives--;
         this.livesText.setText('Lives: ' + '♥'.repeat(this.lives));
-        if(this.lives <= 0)
-        {
-            this.gameOver = true;
-            this.gameOverText.x = this.canvas.width / 2;
-            this.gameOverText.y = this.canvas.height / 2;
-            this.gameOverText.setText('GAME OVER');
-            this.overlayRenderer.color = 'rgba(0, 0, 0, 0.5)';
-            this.overlayRenderer.width = this.canvas.width;
-            this.overlayRenderer.height = this.canvas.height;
-        }
-        else
-        {
+        if (this.lives <= 0) {
+            this.endGame('GAME OVER');
+        } else {
             const renderer = this.player.getComponent(Renderer);
             const x = this.canvas.width / 2 - renderer.width / 2;
             const y = this.canvas.height / 2 - renderer.height / 2;
             this.player.respawn(x, y);
         }
+    }
+
+    endGame(message)
+    {
+        if(this.gameOver) return;
+        this.gameOver = true;
+
+        this.overlayRenderer.color = 'rgba(0, 0, 0, 0.5)';
+        this.overlayRenderer.width = this.canvas.width;
+        this.overlayRenderer.height = this.canvas.height;
+
+        this.gameOverText.x = this.canvas.width / 2;
+        this.gameOverText.y = this.canvas.height / 2;
+        this.gameOverText.setText(message);
+
+        this.finalScoreText.x = this.canvas.width / 2;
+        this.finalScoreText.y = (this.canvas.height / 2) + 70 ;
+        this.finalScoreText.setText('Final Score: ' + this.score);
+
     }
 
     spawnItem()
@@ -218,6 +220,8 @@ class Level extends Game
         const x = Math.random() * (this.canvas.width - type.size);
         let p = new Pickup(x, -type.size, type);
         this.addGameObject(p);
+        this.gameObjects.splice(this.gameObjects.indexOf(this.hud), 1);
+        this.gameObjects.push(this.hud);
     }
 
     addPlatform(x, y, width, height, oneWay)
