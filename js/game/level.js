@@ -155,15 +155,20 @@ class Level extends Game {
             }
 
             //despawn pickups after a duration
-            if (obj.landed && obj.lifetimeRemaining !== undefined) {
+            if (obj.landed && obj.lifetimeRemaining !== undefined)
+            {
                 obj.lifetimeRemaining -= this.deltaTime;
-                if (obj.lifetimeRemaining <= 0) {
+                if (obj.lifetimeRemaining <= 0)
+                {
                     this.removeGameObject(obj);
                     continue;
-                } else if (obj.lifetimeRemaining < 2.5) {
+                }
+                else if (obj.lifetimeRemaining < 2.5)
+                {
                     const pickupRenderer = obj.getComponent(Renderer);
                     const visible = Math.floor(obj.lifetimeRemaining * 6) % 2 === 0;
-                    pickupRenderer.color = visible ? obj.type.color : 'rgba(0,0,0,0)';
+                    pickupRenderer.width = visible ? size : 0;
+                    pickupRenderer.height = visible ? size : 0;
                 }
             }
 
