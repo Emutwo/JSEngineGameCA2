@@ -1,9 +1,11 @@
 import GameObject from "../engine/gameobject.js";
 import Renderer from "../engine/renderer.js";
 import Physics from "../engine/physics.js";
+import Animation from "../engine/Animation.js"
+import { Images } from "../engine/resources.js";
 
 export const TYPES = [
-    {name: "coin", points: 10, weight: 50, color: "gold", size: 30, speed: 220, lands: true, lifetime: 10},
+    {name: "coin", points: 10, weight: 50, color: "gold", size: 30, speed: 220, lands: true, lifetime: 10, frames: Images.goldCoin, fps: 10},
     {name: "gem", points: 25, weight: 25, color: "cyan", size: 28, speed: 280, lands: true, lifetime: 7.5},
     {name: "crown", points: 50, weight: 10, color: "orange", size: 34, speed: 360, lands: true, lifetime: 5},
     {name: "bomb", points: 0, weight: 15, color: "red", size: 36, speed: 260, lands: true, deadly: true, lifetime: 10},
@@ -18,7 +20,15 @@ class Pickup extends GameObject
         this.landed = false;
         this.previousBottom = y + type.size;
         this.lifetimeRemaining = type.lifetime;
-        this.addComponent(new Renderer(type.color, type.size, type.size));
+
+        if(type.frames)
+        {
+            this.addComponent(new Animation(type.color, type.size, type.size, type.frames, type.fps));
+        }
+        else
+        {
+            this.addComponent(new Renderer(type.color, type.size, type.size));
+        }
         this.addComponent(new Physics({x:0, y: type.speed}, {x:0,y:0}, {x:0,y:0}));
     }
 }

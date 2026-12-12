@@ -2,7 +2,8 @@
 const Images = {
   player: new Image(), // The Image instance for the player.
   enemy: new Image(),
-  collectible: new Image()// The Image instance for the enemy.
+  collectible: new Image(),// The Image instance for the enemy.
+  goldCoin: [new Image(), new Image(), new Image(), new Image(), new Image()]
 };
 
 // Create an AudioFiles object to hold the file paths of the audio resources.
@@ -14,6 +15,12 @@ const AudioFiles = {
 
 // Set the source of the player image.
 Images.player.src = './resources/images/player/Santa.png'; // Update the image path
+
+Images.goldCoin[0].src = './resources/images/collectible/gold_coin1.png';
+Images.goldCoin[1].src = './resources/images/collectible/gold_coin2.png';
+Images.goldCoin[2].src = './resources/images/collectible/gold_coin3.png';
+Images.goldCoin[3].src = './resources/images/collectible/gold_coin4.png';
+Images.goldCoin[4].src = './resources/images/collectible/gold_coin5.png';
 
 // Set the source of the enemy image.
 Images.enemy.src = './resources/images/enemy/enemy.png'; // Update the image path
