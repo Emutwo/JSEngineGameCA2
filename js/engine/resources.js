@@ -7,7 +7,8 @@ const Images = {
   redCoin: [new Image(), new Image(), new Image(), new Image(), new Image()],
   blueGem: [new Image(), new Image(), new Image(), new Image()],
   redGem: [new Image(), new Image(), new Image(), new Image()],
-  bomb: new Image()
+  bomb: new Image(),
+  explosion: [new Image(), new Image(), new Image(), new Image(), new Image(), new Image(), new Image(), new Image()],
 };
 
 // Create an AudioFiles object to hold the file paths of the audio resources.
@@ -43,6 +44,16 @@ Images.redGem[2].src = './resources/images/collectible/red_gem3.png';
 Images.redGem[3].src = './resources/images/collectible/red_gem4.png';
 
 Images.bomb.src = './resources/images/collectible/bomb.png';
+
+Images.explosion[0].src = './resources/images/collectible/explosion/explosion1.png';
+Images.explosion[1].src = './resources/images/collectible/explosion/explosion2.png';
+Images.explosion[2].src = './resources/images/collectible/explosion/explosion3.png';
+Images.explosion[3].src = './resources/images/collectible/explosion/explosion4.png';
+Images.explosion[4].src = './resources/images/collectible/explosion/explosion5.png';
+Images.explosion[5].src = './resources/images/collectible/explosion/explosion6.png';
+Images.explosion[6].src = './resources/images/collectible/explosion/explosion7.png';
+Images.explosion[7].src = './resources/images/collectible/explosion/explosion8.png';
+
 
 
 // Set the source of the enemy image.

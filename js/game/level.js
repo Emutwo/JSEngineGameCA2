@@ -9,6 +9,8 @@ import PlayerController from "./playercontroller.js";
 import UI from '../engine/ui.js';
 import Pickup, {TYPES} from './pickup.js';
 import Input from '../engine/input.js';
+import Explosion from './explosion.js';
+import { Images } from '../engine/resources.js';
 
 class Level extends Game {
     constructor(canvas) {
@@ -137,10 +139,18 @@ class Level extends Game {
             const touching = this.overlaps(obj.x, obj.y, size, size,
                 this.player.x, this.player.y, playerRenderer.width, playerRenderer.height);
 
-            if (touching) {
-                if (obj.type.deadly) {
+            if (touching)
+            {
+                if (obj.type.deadly)
+                {
                     this.loseLife();
-                } else {
+                    const explosionSize = obj.type.size * 2;
+                    const explosionX = obj.x + size / 2 - explosionSize / 2;
+                    const explosionY = obj.y + size / 2 - explosionSize / 2;
+                    this.addGameObject(new Explosion(explosionX, explosionY, explosionSize, Images.explosion, 15));
+                }
+                else
+                {
                     this.score += obj.type.points;
                     this.scoreText.setText('Score: ' + this.score);
 
