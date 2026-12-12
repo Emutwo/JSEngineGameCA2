@@ -85,6 +85,13 @@ class Level extends Game {
         this.canvas.addEventListener('click', (event) => this.handleClick(event))
     }
 
+    //reduces the blurring effect making the sprites cleaner
+    draw()
+    {
+        this.ctx.imageSmoothingEnabled = false;
+        super.draw();
+    }
+
     update() {
         if (this.gameOver)
         {
@@ -144,10 +151,7 @@ class Level extends Game {
                 if (obj.type.deadly)
                 {
                     this.loseLife();
-                    const explosionSize = obj.type.size * 2;
-                    const explosionX = obj.x + size / 2 - explosionSize / 2;
-                    const explosionY = obj.y + size / 2 - explosionSize / 2;
-                    this.addGameObject(new Explosion(explosionX, explosionY, explosionSize, Images.explosion, 15));
+                    this.spawnExplosion(obj);
                 }
                 else
                 {
@@ -170,6 +174,10 @@ class Level extends Game {
                 obj.lifetimeRemaining -= this.deltaTime;
                 if (obj.lifetimeRemaining <= 0)
                 {
+                    if(obj.type.deadly)
+                    {
+                        this.spawnExplosion(obj);
+                    }
                     this.removeGameObject(obj);
                     continue;
                 }
@@ -276,7 +284,7 @@ class Level extends Game {
         this.retryButton = null;
         for(const obj of this.gameObjects)
         {
-            if(obj instanceof Pickup)
+            if(obj instanceof Pickup || obj instanceof Explosion)
             {
                 this.removeGameObject(obj);
             }
@@ -326,6 +334,15 @@ class Level extends Game {
             firstRight > secondX &&
             firstY < secondBottom &&
             firstBottom > secondY;
+    }
+
+    spawnExplosion(pickup)
+    {
+        const size = pickup.type.size;
+        const explosionSize = size * 2;
+        const explosionX = pickup.x + size / 2  - explosionSize / 2;
+        const explosionY = pickup.y + size / 2 - explosionSize / 2;
+        this.addGameObject(new Explosion(explosionX, explosionY, explosionSize, Images.explosion, 15));
     }
 }
 export default Level
