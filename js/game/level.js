@@ -63,7 +63,7 @@ class Level extends Game {
 
 
         for (let i = 0; i < segments; i++) {
-            this.addPlatform(i * (floorSegmentWidth + gap), floorY, floorSegmentWidth, platformHeight);
+            this.addPlatform(i * (floorSegmentWidth + gap), floorY, floorSegmentWidth, platformHeight, false, Images.floorTile);
         }
         const layout = [
             {centreX: 0.33, level: 1},
@@ -79,7 +79,7 @@ class Level extends Game {
 
         for (const item of layout) {
             this.addPlatform((item.centreX * this.canvas.width) - (platformWidth / 2), floorY - item.level * stepHeight,
-                platformWidth, platformHeight, true);
+                platformWidth, platformHeight, true, Images.platformTile);
         }
 
         this.canvas.addEventListener('click', (event) => this.handleClick(event))
@@ -317,9 +317,9 @@ class Level extends Game {
         this.gameObjects.push(this.hud);
     }
 
-    addPlatform(x, y, width, height, oneWay)
+    addPlatform(x, y, width, height, oneWay, image)
     {
-        const platform = new Platform(x, y, width, height, oneWay);
+        const platform = new Platform(x, y, width, height, oneWay, image);
         this.addGameObject(platform);
         this.platforms.push(platform);
     }

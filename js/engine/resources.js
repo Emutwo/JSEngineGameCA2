@@ -3,6 +3,9 @@ const Images = {
   playerIdle: [new Image(), new Image(), new Image()],
   playerRun: [new Image(), new Image(), new Image(), new Image(), new Image(), new Image(), new Image(), new Image(), new Image(),
   new Image(), new Image(), new Image(), new Image(), new Image(), new Image(), new Image()],
+  floorTile: new Image(),
+  platformTile: new Image(),
+  background: new Image(),
   enemy: new Image(),
   collectible: new Image(),// The Image instance for the enemy.
   goldCoin: [new Image(), new Image(), new Image(), new Image(), new Image()],
@@ -74,6 +77,9 @@ Images.explosion[4].src = './resources/images/collectible/explosion/explosion5.p
 Images.explosion[5].src = './resources/images/collectible/explosion/explosion6.png';
 Images.explosion[6].src = './resources/images/collectible/explosion/explosion7.png';
 Images.explosion[7].src = './resources/images/collectible/explosion/explosion8.png';
+
+Images.floorTile.src = './resources/images/terrain/platform_grass.png';
+Images.platformTile.src = './resources/images/terrain/platform_grass.png';
 
 
 
