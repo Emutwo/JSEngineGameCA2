@@ -19,6 +19,7 @@ class Player extends GameObject
         const feetPadding = 8;
         const animator = new Animator('blue', width, height - feetPadding);
         this.addComponent(animator);
+        animator.addAnimation('run', new Animation('blue', width, height, Images.playerRun, 16));
         animator.addAnimation('idle', new Animation('blue', width, height, Images.playerIdle, 6));
         animator.setAnimation('idle');
         this.addComponent(new Physics({x:0, y:0}, {x:0,y:0}, {x:0,y:1600}));

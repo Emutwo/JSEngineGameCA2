@@ -1,6 +1,8 @@
 // Create an Images object to hold the Image instances for the player and the enemy.
 const Images = {
-  playerIdle: [new Image(), new Image(), new Image()], // The Image instance for the player.
+  playerIdle: [new Image(), new Image(), new Image()],
+  playerRun: [new Image(), new Image(), new Image(), new Image(), new Image(), new Image(), new Image(), new Image(), new Image(),
+  new Image(), new Image(), new Image(), new Image(), new Image(), new Image(), new Image()],
   enemy: new Image(),
   collectible: new Image(),// The Image instance for the enemy.
   goldCoin: [new Image(), new Image(), new Image(), new Image(), new Image()],
@@ -22,6 +24,23 @@ const AudioFiles = {
 Images.playerIdle[0].src = './resources/images/player/knight_idle1.png';
 Images.playerIdle[1].src = './resources/images/player/knight_idle2.png';
 Images.playerIdle[2].src = './resources/images/player/knight_idle3.png';
+
+Images.playerRun[0].src = './resources/images/player/knight_run1.png';
+Images.playerRun[1].src = './resources/images/player/knight_run2.png';
+Images.playerRun[2].src = './resources/images/player/knight_run3.png';
+Images.playerRun[3].src = './resources/images/player/knight_run4.png';
+Images.playerRun[4].src = './resources/images/player/knight_run5.png';
+Images.playerRun[5].src = './resources/images/player/knight_run6.png';
+Images.playerRun[6].src = './resources/images/player/knight_run7.png';
+Images.playerRun[7].src = './resources/images/player/knight_run8.png';
+Images.playerRun[8].src = './resources/images/player/knight_run9.png';
+Images.playerRun[9].src = './resources/images/player/knight_run10.png';
+Images.playerRun[10].src = './resources/images/player/knight_run11.png';
+Images.playerRun[11].src = './resources/images/player/knight_run12.png';
+Images.playerRun[12].src = './resources/images/player/knight_run13.png';
+Images.playerRun[13].src = './resources/images/player/knight_run14.png';
+Images.playerRun[14].src = './resources/images/player/knight_run15.png';
+Images.playerRun[15].src = './resources/images/player/knight_run16.png';
 
 Images.goldCoin[0].src = './resources/images/collectible/gold_coin1.png';
 Images.goldCoin[1].src = './resources/images/collectible/gold_coin2.png';

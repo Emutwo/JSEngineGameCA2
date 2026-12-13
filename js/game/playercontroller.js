@@ -2,6 +2,7 @@ import Component from "../engine/component.js";
 import Input from "../engine/input.js";
 import Renderer from "../engine/renderer.js";
 import Physics from "../engine/physics.js";
+import Animator from "../engine/Animator.js";
 class PlayerController extends Component
 {
 
@@ -22,6 +23,7 @@ class PlayerController extends Component
         const input = this.gameObject.getComponent(Input)
         const renderer = this.gameObject.getComponent(Renderer);
         const physics = this.gameObject.getComponent(Physics);
+        const animator = this.gameObject.getComponent(Animator);
 
         if(this.boostTimer > 0)
         {
@@ -33,6 +35,7 @@ class PlayerController extends Component
             }
         }
         //movement
+        const startX = this.gameObject.x;
         if(input.isKeyDown('ArrowRight') || input.isKeyDown('KeyD'))
         {
             this.gameObject.x += this.speed * deltaTime;
@@ -48,6 +51,9 @@ class PlayerController extends Component
         //0 being the left, canvas width - renderer width being the right
         const canvas = this.gameObject.game.canvas;
         this.gameObject.x = Math.max(0, Math.min(this.gameObject.x, canvas.width - renderer.width));
+
+        const isMoving = this.gameObject.x !== startX;
+        animator.setAnimation(isMoving ? 'run' : 'idle');
 
         this.dropTimer -= deltaTime;
 
