@@ -47,11 +47,14 @@ class Level extends Game {
         const segments = 3;
         const platformHeight = this.canvas.height * 0.05;
         const floorY = this.canvas.height - platformHeight;
-        const floorSegmentWidth = (this.canvas.width - gap * (segments - 1)) / segments;
-        const platformWidth = this.canvas.width * 0.15;
+        this.tileWidth = platformHeight;
+        const floorSegmentWidth = this.snapToTiles((this.canvas.width - gap * (segments - 1)) / segments);
+        const platformWidth = this.snapToTiles(this.canvas.width * 0.15);
         const playerController = this.player.getComponent(PlayerController);
         const physics = this.player.getComponent(Physics);
+        const floorGap = (this.canvas.width - floorSegmentWidth * segments) / (segments - 1);
         this.spawnTimer = 0;
+
 
 
         //finding the peak of the jump height using the formula: peak = jumpSpeed^2 / (2 x gravity)
@@ -63,7 +66,7 @@ class Level extends Game {
 
 
         for (let i = 0; i < segments; i++) {
-            this.addPlatform(i * (floorSegmentWidth + gap), floorY, floorSegmentWidth, platformHeight, false, Images.floorTile);
+            this.addPlatform(i * (floorSegmentWidth + floorGap), floorY, floorSegmentWidth, platformHeight, false, Images.floorTile);
         }
         const layout = [
             {centreX: 0.33, level: 1},
@@ -343,6 +346,15 @@ class Level extends Game {
         const explosionX = pickup.x + size / 2  - explosionSize / 2;
         const explosionY = pickup.y + size / 2 - explosionSize / 2;
         this.addGameObject(new Explosion(explosionX, explosionY, explosionSize, Images.explosion, 15));
+    }
+
+    //Round the width of tiles up to the nearest whole number of tiles
+    //since the renderer draws each tile by its width, a floating point creates sliced segments
+    //eg tileWidth = 32, desired platform width of 180 -> 180/32 = 5.625 which rounds to 6
+    //6 * tileWidth = 192 px, which when passed back to the platforms, creates a tile with no half-segments
+    snapToTiles(width)
+    {
+        return Math.ceil(width / this.tileWidth) * this.tileWidth;
     }
 }
 export default Level
