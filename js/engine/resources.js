@@ -1,6 +1,6 @@
 // Create an Images object to hold the Image instances for the player and the enemy.
 const Images = {
-  player: new Image(), // The Image instance for the player.
+  playerIdle: [new Image(), new Image(), new Image()], // The Image instance for the player.
   enemy: new Image(),
   collectible: new Image(),// The Image instance for the enemy.
   goldCoin: [new Image(), new Image(), new Image(), new Image(), new Image()],
@@ -19,7 +19,9 @@ const AudioFiles = {
 };
 
 // Set the source of the player image.
-Images.player.src = './resources/images/player/Santa.png'; // Update the image path
+Images.playerIdle[0].src = './resources/images/player/knight_idle1.png';
+Images.playerIdle[1].src = './resources/images/player/knight_idle2.png';
+Images.playerIdle[2].src = './resources/images/player/knight_idle3.png';
 
 Images.goldCoin[0].src = './resources/images/collectible/gold_coin1.png';
 Images.goldCoin[1].src = './resources/images/collectible/gold_coin2.png';

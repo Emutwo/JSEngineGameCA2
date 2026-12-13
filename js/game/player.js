@@ -3,6 +3,9 @@ import Renderer from "../engine/renderer.js";
 import Input from "../engine/input.js";
 import Physics from '../engine/physics.js';
 import PlayerController from "./playercontroller.js";
+import Animator from "../engine/Animator.js";
+import Animation from "../engine/Animation.js";
+import { Images } from "../engine/resources.js";
 
 
 class Player extends GameObject
@@ -10,9 +13,15 @@ class Player extends GameObject
     constructor(x, y)
     {
         super(x, y);
+        this.direction = 1;
+        const width = 64;
+        const height = 64;
+        const animator = new Animator('blue', width, height);
+        this.addComponent(animator);
+        animator.addAnimation('idle', new Animation('blue', width, height, Images.playerIdle, 6));
+        animator.setAnimation('idle');
         this.addComponent(new Physics({x:0, y:0}, {x:0,y:0}, {x:0,y:1600}));
         this.addComponent(new PlayerController());
-        this.addComponent(new Renderer("blue", 50, 50));
         this.addComponent(new Input());
     }
 

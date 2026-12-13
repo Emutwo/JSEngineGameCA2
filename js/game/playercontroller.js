@@ -36,10 +36,12 @@ class PlayerController extends Component
         if(input.isKeyDown('ArrowRight') || input.isKeyDown('KeyD'))
         {
             this.gameObject.x += this.speed * deltaTime;
+            this.gameObject.direction = 1;
         }
         if(input.isKeyDown('ArrowLeft') || input.isKeyDown('KeyA'))
         {
             this.gameObject.x -= this.speed * deltaTime;
+            this.gameObject.direction = -1;
         }
 
         //gets the edges of the canvas and stops player movement there
