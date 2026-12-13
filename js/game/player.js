@@ -16,7 +16,8 @@ class Player extends GameObject
         this.direction = 1;
         const width = 64;
         const height = 64;
-        const animator = new Animator('blue', width, height);
+        const feetPadding = 8;
+        const animator = new Animator('blue', width, height - feetPadding);
         this.addComponent(animator);
         animator.addAnimation('idle', new Animation('blue', width, height, Images.playerIdle, 6));
         animator.setAnimation('idle');
