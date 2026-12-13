@@ -14,6 +14,8 @@ class Player extends GameObject
     {
         super(x, y);
         this.direction = 1;
+        this.hitSide = 19;
+        this.hitTop = 20;
         const width = 64;
         const height = 64;
         const feetPadding = 8;

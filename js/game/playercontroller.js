@@ -63,8 +63,10 @@ class PlayerController extends Component
         }
 
         this.isOnGround = false;
-        const playerLeft = this.gameObject.x;
-        const playerRight = this.gameObject.x + renderer.width;
+        //reduce the hitbox size by the difference between the size of the sprite and the animator(hard coded since the
+        //engine cannot determine the sprite size)
+        const playerLeft = this.gameObject.x + this.gameObject.hitSide;
+        const playerRight = this.gameObject.x + renderer.width - this.gameObject.hitSide;
         const playerBottom = this.gameObject.y + renderer.height;
 
         for(const platform of this.gameObject.game.platforms)
