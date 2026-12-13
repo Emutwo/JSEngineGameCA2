@@ -80,6 +80,7 @@ Images.explosion[7].src = './resources/images/collectible/explosion/explosion8.p
 
 Images.floorTile.src = './resources/images/terrain/platform_grass.png';
 Images.platformTile.src = './resources/images/terrain/platform_grass.png';
+Images.background.src = './resources/images/background/bg_nature.png';
 
 
 

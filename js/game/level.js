@@ -15,6 +15,9 @@ import { Images } from '../engine/resources.js';
 class Level extends Game {
     constructor(canvas) {
         super(canvas);
+        const background = new GameObject(0,0);
+        background.addComponent(new Renderer('skyblue', this.canvas.width, this.canvas.height, Images.background));
+        this.addGameObject(background);
         this.player = new Player(this.canvas.width / 2, this.canvas.height / 2);
         this.lives = 3;
         this.gameOver = false;
